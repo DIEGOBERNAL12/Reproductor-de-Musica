@@ -77,3 +77,57 @@ btnPrev.addEventListener('click', () => {
 
 // === SIGUIENTE ===
 btnNext.addEventListener('click', siguienteCancion);
+
+// === CONTROL DE VOLUMEN ===
+volumeSlider.addEventListener('input', e => {
+  const vol = e.target.value / 100;
+  audio.volume = vol;
+});
+
+// === FORMATEAR TIEMPO ===
+function formatoTiempo(segundos) {
+  if (isNaN(segundos)) return '0:00';
+  const min = Math.floor(segundos / 60);
+  const sec = Math.floor(segundos % 60);
+  return `${min}:${sec < 10 ? '0' + sec : sec}`;
+}
+
+// === ACTUALIZAR PROGRESO ===
+function actualizarProgreso() {
+  if (!reproduciendo) return;
+
+  const intervalo = setInterval(() => {
+    if (!reproduciendo) {
+      clearInterval(intervalo);
+      return;
+    }
+
+    const progreso = (audio.currentTime / audio.duration) * 190; // Longitud del círculo
+    progressBar.style.strokeDashoffset = 410 - progreso;
+    timeStart.textContent = formatoTiempo(audio.currentTime);
+
+    // Cuando termina la canción
+    if (audio.ended) {
+      clearInterval(intervalo);
+      siguienteCancion();
+    }
+  }, 500);
+}
+
+// === SIGUIENTE CANCIÓN ===
+function siguienteCancion() {
+  index = (index === canciones.length - 1) ? 0 : index + 1;
+  cargarCancion(index);
+  if (reproduciendo) {
+    audio.play();
+    actualizarProgreso();
+  }
+}
+
+// === RESETEAR PROGRESO ===
+function resetProgreso() {
+  progressBar.style.strokeDasharray = 410;
+  progressBar.style.strokeDashoffset = 410;
+  timeStart.textContent = '0:00';
+}
+// === FIN DEL CÓDIGO DE LA APLICACIÓN DE MÚSICA ===
