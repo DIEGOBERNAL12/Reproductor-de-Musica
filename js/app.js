@@ -53,3 +53,27 @@ function cargarCancion(indice) {
     ? '<i class="bi bi-heart-fill text-danger"></i>'
     : '<i class="bi bi-heart"></i>';
 }
+
+// === BOTÓN PLAY / PAUSA ===
+btnPlay.addEventListener('click', () => {
+  if (!reproduciendo) {
+    audio.play();
+    btnPlay.innerHTML = '<i class="bi bi-pause-fill"></i>';
+    reproduciendo = true;
+    actualizarProgreso();
+  } else {
+    audio.pause();
+    btnPlay.innerHTML = '<i class="bi bi-play-fill"></i>';
+    reproduciendo = false;
+  }
+});
+
+// === ANTERIOR ===
+btnPrev.addEventListener('click', () => {
+  index = (index === 0) ? canciones.length - 1 : index - 1;
+  cargarCancion(index);
+  if (reproduciendo) audio.play();
+});
+
+// === SIGUIENTE ===
+btnNext.addEventListener('click', siguienteCancion);
