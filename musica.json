@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "nombre": "Beggin",
+        "artista": "Måneskin",
+        "duracion": "03:38",
+        "caratula": "img/beggin.jpeg",
+        "cancion": "mp3/beggin.ogg"
+    },
+    {
+        "id": 2,
+        "nombre": "Fairytale",
+        "artista": "Justin Bieber ft. Jaden Smith",
+        "duracion": "03:13",
+        "caratula": "img/frarytale.jpeg",
+        "cancion": "mp3/frarytale.ogg"
+    },
+    {
+        "id": 3,
+        "nombre": "Hijo de la luna",
+        "artista": "Mecano",
+        "duracion": "04:25",
+        "caratula": "img/hijo_de_la_luna.jpg",
+        "cancion": "mp3/hijo_de_la_luna.ogg"
+    },
+    {
+        "id": 4,
+        "nombre": "Let the World Burn",
+        "artista": "Juice WRLD",
+        "duracion": "02:39",
+        "caratula": "img/let_the_world_burn.jpeg",
+        "cancion": "mp3/let_the_world_burn.mp3"
+    },
+    {
+        "id": 5,
+        "nombre": "She’s Crazy but She’s Mine",
+        "artista": "Bryan Adams",
+        "duracion": "04:00",
+        "caratula": "img/she`s_crazy_but_she`s_mine.jpeg",
+        "cancion": "mp3/she`s_crazy_she`s_mine.mp3"
+    },
+    {
+        "id": 6,
+        "nombre": "Colapso",
+        "artista": "Rauw Alejandro",
+        "duracion": "03:29",
+        "caratula": "img/colapso.jpg",
+        "cancion": "mp3/colapso.mp3"
+    }
+]

@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+/* ---------- GENERAL ---------- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f8ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.onboarding-container {
+  background-color: #f0f2f7;
+  width: 340px;
+  height: 600px;
+  border-radius: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.fade-in {
+  animation: fadeInApp 1s ease forwards;
+}
+
+/* ---------- SLIDES ---------- */
+.slide {
+  display: none;
+  animation: fadeIn 0.8s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+.illustration {
+  width: 200px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-weight: 700;
+  color: #1a1a1a;
+  font-family: "EB Garamond", serif;
+}
+
+p {
+  font-size: 0.9rem;
+  color: #6b6b6b;
+  margin: 10px 0 20px;
+  font-family: "EB Garamond", serif;
+}
+
+/* ---------- BOTONES ---------- */
+.btn-start {
+  background: linear-gradient(to right, #4138eb, #555f9c);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 30px;
+  font-weight: 600;
+  transition: 0.3s;
+  font-family: "EB Garamond", serif;
+}
+
+.btn-start:hover {
+  transform: scale(1.05);
+}
+
+.btn-skip {
+  background: none;
+  border: none;
+  color: #6b6b6b;
+  font-weight: 600;
+  font-family: "EB Garamond", serif;
+}
+
+.btn-next {
+  border: 2px solid #4138eb;
+  background: none;
+  color: #555f9c;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+/* ---------- INDICADORES ---------- */
+.indicators {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dot {
+  height: 10px;
+  width: 10px;
+  margin: 0 4px;
+  background-color: #cdd2e3;
+  border-radius: 50%;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.dot.active {
+  background-color: #4138eb;
+  transform: scale(1.2);
+}
+
+/* ---------- CONTROLES INFERIORES ---------- */
+.actions {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+
+/* ---------- ANIMACIONES ---------- */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInApp {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes fadeOut {
+  from {opacity: 1;}
+  to {opacity: 0;}
+}
+
+/* ---------- EFECTO DE TRANSICIÓN ENTRE PANTALLAS ---------- */
+#fadeOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 1s ease;
+}
+#fadeOverlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
